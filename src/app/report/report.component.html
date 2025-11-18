@@ -1,0 +1,61 @@
+<mat-toolbar class="work-orders-header">
+    <span>Work Order Report</span>
+    <div class="filter-container">
+      <mat-form-field appearance="outline">
+        <input matInput placeholder="Filter by Work Order ID, Type, Department, etc." [formControl]="filterInput">
+      </mat-form-field>
+      <button mat-icon-button color="accent" (click)="downloadPDF()" aria-label="Download PDF">
+        <span>Download PDF</span>
+        <mat-icon>download</mat-icon>
+      </button>
+    </div>
+  </mat-toolbar>
+  
+  
+
+  <div class="table-responsive">
+  <table>
+    <thead>
+      <tr>
+        <th>Work Order ID</th>
+        <th>Work Order Type</th>
+        <th>Equipment ID</th>
+        <th>Department</th>
+        <!-- <th>Location</th> -->
+        <th>Assigned By</th>
+        <th>Assigned To</th>
+        <th>Name</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Status Date&Time</th>
+        <th>Short Commands</th>
+        <th>Image</th>
+        <th>Due Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of filteredData">
+        <td>{{ order.workorderid }}</td>
+        <td>{{ order.workordertype }}</td>
+        <td>{{ order.equipmentid }}</td> 
+        <td>{{ order.department }}</td>
+        <!-- <td>{{ order.equipmentlocation }}</td> -->
+        <td>{{ order.assignedby }}</td>
+        <td>{{ order.assignedto }}</td>
+        <td>{{ order.fullname }}</td>
+        <td>{{ order.priority }}</td>
+        <td>{{ order.status }}</td>
+        <td>{{ order.updatedAt | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+        <td>{{ order.commands}}</td>
+        <td>
+          <a *ngIf="order.image" href="#" (click)="openImageDialog(order, $event)">
+            <img [src]="order.image" alt="Image" width="50" height="50">
+          </a>
+        </td>      
+        <td>{{ order.duedate  }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  <router-outlet></router-outlet>
+  

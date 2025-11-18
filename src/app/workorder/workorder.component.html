@@ -1,0 +1,159 @@
+<div class="container">
+  <h3 style="text-align: center;">𝐖𝐨𝐫𝐤 𝐎𝐫𝐝𝐞𝐫 𝐂𝐫𝐞𝐚𝐭𝐢𝐨𝐧</h3>
+
+  <form [formGroup]="workOrderForm" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+<mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+  <mat-label>Work Order ID</mat-label>
+  <input matInput formControlName="workorderid" readonly />
+</mat-form-field>
+
+
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Work Order Type</mat-label>
+        <mat-select formControlName="workordertype" required>
+          <!-- <mat-option value="SM">Scheduled Maintenance</mat-option> -->
+          <mat-option value="EM">Emergency Repair</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Department</mat-label>
+        <mat-select formControlName="department" required>
+          <mat-option *ngFor="let dept of departmentdata" [value]="dept.department">
+            {{ dept.department }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field> -->
+
+
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+  <mat-label>Department</mat-label>
+  <mat-select formControlName="department" required (selectionChange)="onDepartmentSelect($event.value)">
+    <mat-option *ngFor="let dept of departmentdata" [value]="dept.department">
+      {{ dept.department }}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+    </div>
+
+    <div class="form-grid">
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Equipment ID</mat-label>
+        <mat-select formControlName="equipmentid" (selectionChange)="onEquipmentSelect($event.value)">
+          <mat-option *ngFor="let equip of equipmentdata" [value]="equip.equipmentid">
+            {{ equip.equipmentid }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Equipment Name</mat-label>
+        <input matInput formControlName="equipmentname" readonly />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Equipment Location</mat-label>
+        <input matInput formControlName="equipmentlocation" readonly />
+      </mat-form-field>
+    </div>
+
+    <div class="form-grid">
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Assigned To</mat-label>
+        <mat-select formControlName="assignedto" (selectionChange)="onNameSelect($event.value)">
+          <mat-option *ngFor="let workorder of userdata" [value]="workorder.employeeid">
+            {{ workorder.employeeid }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="fullname" readonly />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" readonly />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Phone</mat-label>
+        <input matInput formControlName="phone" type="tel" readonly />
+      </mat-form-field>
+    </div>
+
+    <div class="form-grid">
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Priority</mat-label>
+        <mat-select formControlName="priority" required>
+          <mat-option value="Low Priority">Low Priority</mat-option>
+          <mat-option value="Medium Priority">Medium Priority</mat-option>
+          <mat-option value="High Priority">High Priority</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status" required>
+          <mat-option value="Pending">Pending</mat-option>
+          <mat-option value="In Progress">In Progress</mat-option>
+          <mat-option value="Completed">Completed</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-grid">
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Due Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="duedate" (dateChange)="onDateChange($event)" />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      
+
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Commands</mat-label>
+        <textarea matInput formControlName="commands"></textarea>
+      </mat-form-field>
+    </div>
+
+    <div class="form-grid">
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Upload File</mat-label>
+        <input matInput placeholder="Choose a file" [value]="fileName" readonly (click)="fileInput.click()" />
+        <input type="file" #fileInput (change)="onFileSelected($event)" hidden />
+        <button mat-icon-button matSuffix (click)="fileInput.click()">
+          <mat-icon>attach_file</mat-icon>
+        </button>
+      </mat-form-field>
+      <p *ngIf="fileName" style="color: green; font-size: 14px;">Selected File: {{ fileName }}</p>
+<!-- 
+      <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Assigned by</mat-label>
+        <textarea matInput formControlName="assignedby"></textarea>
+      </mat-form-field> -->
+    </div>
+    <div class="form-grid">
+ 
+
+      <!-- <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Assigned By</mat-label>
+        <input matInput formControlName="assignedby" readonly />
+      </mat-form-field> -->
+
+            <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+        <mat-label>Assigned By</mat-label>
+        <input matInput formControlName="assignedby" readonly />
+      </mat-form-field>
+    </div>
+    <div class="form-grid">
+      <button mat-raised-button color="primary" type="submit" [disabled]="!workOrderForm.valid">
+        Submit
+      </button>
+    </div>
+  </form>
+</div>

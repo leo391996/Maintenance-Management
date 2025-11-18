@@ -1,0 +1,146 @@
+/* General container styling */
+:host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f2f5;
+  }
+  
+  /* Calendar wrapper */
+  .full-calendar-container {
+    width: 100%;
+    max-width: 1600px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+  }
+
+  
+  
+  .full-calendar-container:hover {
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* FullCalendar toolbar */
+  .fc-toolbar {
+    background: linear-gradient(to right, #007bff, #6610f2);
+    color: white;
+    padding: 12px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  /* Calendar title */
+  .fc-toolbar-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+  }
+  
+  /* Buttons */
+  .fc-button {
+    background-color: #007bff !important;
+    border: none !important;
+    color: white !important;
+    padding: 6px 14px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    transition: 0.3s ease-in-out;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  
+  .fc-button:hover {
+    background-color: #0056b3 !important;
+    transform: scale(1.05);
+  }
+  
+  /* Calendar grid */
+  .fc-daygrid-day {
+    border: 1px solid #ddd;
+    transition: background-color 0.3s ease-in-out;
+  }
+  
+  .fc-daygrid-day:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+  }
+  
+  /* Highlight today's date */
+  .fc-day-today {
+    background-color: rgba(0, 123, 255, 0.2) !important;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+  
+  /* Event styling with smooth hover effects */
+  .fc-event {
+    color: white !important;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 6px 8px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Hover effect */
+  .fc-event:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+    cursor: pointer;
+  }
+  
+  ::ng-deep .fc-event-pending {
+    background-color: #ffc107 !important;
+    border-left: 5px solid #ffc107 !important;
+  }
+  
+  ::ng-deep .fc-event-in-progress {
+    background-color: #007bff !important;
+    border-left: 5px solid #007bff !important;
+  }
+  
+  ::ng-deep .fc-event-completed {
+    background-color: #28a745 !important;
+    border-left: 5px solid #28a745 !important;
+  }
+  
+  ::ng-deep .fc-event-overdue {
+    background-color: #555152 !important;
+    border-left: 5px solid #555152 !important;
+  }
+
+  ::ng-deep .fc-event-Closed {
+    background-color: #000000 !important;
+    border-left: 5px solid #000000 !important;
+  }  
+
+
+  
+  ::ng-deep .fc-event-default {
+    background-color: #44a0bb !important;
+    border-left: 5px solid #44a0bb !important;
+  }
+  
+  
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .full-calendar-container {
+      width: 100%;
+      padding: 10px;
+    }
+  
+    .fc-toolbar-title {
+      font-size: 18px;
+    }
+  
+    .fc-button {
+      font-size: 12px !important;
+      padding: 5px 10px !important;
+    }
+  }
+  

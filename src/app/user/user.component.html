@@ -1,0 +1,81 @@
+<div class="register-container">
+  <mat-card class="register-card">
+    <mat-card-title class="title">Create New User</mat-card-title>
+    <form #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)">
+      <mat-form-field appearance="outline">
+        <mat-label>Employee ID</mat-label>
+        <input matInput type="text" required [(ngModel)]="user.employeeid" name="employeeid" #employeeid="ngModel">
+        <mat-icon matSuffix>badge</mat-icon>
+        <mat-error *ngIf="employeeid.invalid && employeeid.touched">Employee ID is required</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Full Name</mat-label>
+        <input matInput type="text" required [(ngModel)]="user.fullname" name="fullname" #fullname="ngModel">
+        <mat-icon matSuffix>person</mat-icon>
+        <mat-error *ngIf="fullname.invalid && fullname.touched">Full Name is required</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" required [(ngModel)]="user.email" name="email" #email="ngModel" email>
+        <mat-icon matSuffix>email</mat-icon>
+        <mat-error *ngIf="email.invalid && email.touched">Enter a valid email!</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Phone Number</mat-label>
+        <input matInput type="tel" required [(ngModel)]="user.phone" name="phone" #phone="ngModel">
+        <mat-icon matSuffix>call</mat-icon>
+        <mat-error *ngIf="phone.invalid && phone.touched">Phone Number is required</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" required [(ngModel)]="user.password" name="password" #password="ngModel" minlength="6">
+        <mat-icon matSuffix (click)="hidePassword = !hidePassword" style="cursor: pointer;">
+          {{ hidePassword ? 'visibility_off' : 'visibility' }}
+        </mat-icon>
+        <mat-error *ngIf="password.invalid && password.touched">Password must be at least 6 characters</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Confirm Password</mat-label>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" required [(ngModel)]="user.confirmPassword" name="confirmPassword" #confirmPassword="ngModel">
+        <mat-icon matSuffix>lock</mat-icon>
+        <mat-error *ngIf="confirmPassword.invalid && confirmPassword.touched">
+          Confirm Password is required
+        </mat-error>
+        <mat-error *ngIf="user.password !== user.confirmPassword && confirmPassword.touched">
+          Passwords do not match!
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Department</mat-label>
+        <mat-select required [(ngModel)]="user.department" name="department" #department="ngModel">
+          <mat-option *ngFor="let dept of departmentdata" [value]="dept.value">
+            {{ dept.viewValue }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="department.invalid && department.touched">Select a Department</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Designation</mat-label>
+        <mat-select required [(ngModel)]="user.designation" name="designation" #designation="ngModel">
+          <mat-option *ngFor="let desi of designationdata" [value]="desi.value">
+            {{ desi.viewValue }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="designation.invalid && designation.touched">Select a Designation</mat-error>
+      </mat-form-field>
+      <mat-checkbox [(ngModel)]="user.agree" name="agree" required #agree="ngModel">
+        I accept the Terms & Conditions
+      </mat-checkbox>
+      <mat-error *ngIf="agree.invalid && agree.touched">You must accept the Terms & Conditions</mat-error>
+      <button
+      mat-raised-button
+      [ngStyle]="{ 'background-color': '#FF4500', 'color': '#FEF3E0' }"
+    >
+      Register
+    </button>
+    </form>
+    <mat-dialog-actions align="end">
+      <button mat-button (click)="closeDialog()">Close</button>
+    </mat-dialog-actions>
+  </mat-card>
+</div>

@@ -1,0 +1,99 @@
+.container-fluid {
+    width: 100%;
+    padding: 0;
+    height:500px;
+    background-color: #FFFFFF;
+  }
+  
+  .firstcolumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center align text */
+    gap: 10px; /* Adjust spacing between elements */
+    padding: 20px;
+    background-color: #FFFFFF;
+  }
+  
+  .firstcolumn h6,
+  .firstcolumn p {
+    margin: 0; /* Remove default margins */
+    text-align: center;
+  }
+  
+  .example-card1, .example-card2, .example-card3 {
+    width: 50%;
+    padding: 10px;
+    text-align: center;
+    height: 70px; /* Set a fixed height */
+    display: flex;
+    align-items: center; /* Vertically center content */
+    justify-content: center; /* Horizontally center content */
+  }
+  
+  .example-card1 {
+    background-color: #DC143C;
+  }
+  
+  .example-card2 {
+    background-color: #FFA500;
+  }
+  
+  .example-card3 {
+    background-color: #007BFF;
+  }
+  
+  .example-card1 mat-card-content, .example-card2 mat-card-content, .example-card3 mat-card-content {
+    padding: 0; /* Remove extra padding inside the card */
+  }
+  
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .table {
+    width: 100%;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+  }
+  
+  .table th, .table td {
+    text-align: center;
+    padding: 8px;
+  }
+  .buttonclass{
+    margin: auto 0px;
+  }
+/* Style the container */
+.col-12.col-md-3 {
+    display: flex;
+    flex-direction: column; /* Stack the cards vertically */
+    align-items: center; /* Center the cards horizontally */
+    gap: 20px; /* Adds vertical space between cards */
+  }
+  
+  /* Style for each mat-card */
+  .example-card {
+    width: 75%; /* Take full width of container */
+    max-width: 250px; /* Optional, limit width */
+    display: flex;
+    flex-direction: column; /* Ensure content is stacked vertically */
+    justify-content: center;
+    align-items: center;
+    margin: -7px 0; /* Ensure margin around cards */
+  }
+  
+  /* Optional: Center the content of the cards */
+  .mat-card-content {
+    text-align: center; /* Center text inside cards */
+  }
+  
+  /* Adjust font size or spacing inside mat-cards */
+  mat-card-content p {
+    color: white !important; /* Ensures the color applies */
+    margin: 2px 0 !important; /* Reduces spacing */
+    line-height: 1 !important; /* Removes extra space between lines */
+  }
+  
+  
+  

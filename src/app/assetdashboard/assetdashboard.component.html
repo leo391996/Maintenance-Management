@@ -1,0 +1,102 @@
+<div class="filter-container">
+  <mat-form-field appearance="outline">
+    <mat-label>Status</mat-label>
+    <mat-select [(ngModel)]="statusFilter" (selectionChange)="applyFilters()">
+      <mat-option value="">All</mat-option>
+      <mat-option value="Working">Working</mat-option>
+      <mat-option value="Under Maintenance">Under Maintenance</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Failure From</mat-label>
+    <input matInput [matDatepicker]="picker1" [(ngModel)]="failureFrom" (dateChange)="applyFilters()" />
+    <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+    <mat-datepicker #picker1></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Failure To</mat-label>
+    <input matInput [matDatepicker]="picker2" [(ngModel)]="failureTo" (dateChange)="applyFilters()" />
+    <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+    <mat-datepicker #picker2></mat-datepicker>
+  </mat-form-field>
+
+  <button mat-stroked-button color="primary" (click)="clearFilters()">Clear</button>
+</div>
+
+<!-- Donut Chart -->
+<div class="donut-chart-wrapper" *ngIf="chartOptions.series?.length">
+  <apx-chart
+    [series]="chartOptions.series"
+    [chart]="chartOptions.chart"
+    [labels]="chartOptions.labels"
+    [responsive]="chartOptions.responsive"
+    [legend]="chartOptions.legend"
+    [plotOptions]="chartOptions.plotOptions">
+  </apx-chart>
+</div>
+
+
+
+
+<mat-card>
+  <table mat-table [dataSource]="filteredData" class="mat-elevation-z8" multiTemplateDataRows>
+
+    <!-- Equipment ID -->
+    <ng-container matColumnDef="equipmentid">
+      <th mat-header-cell *matHeaderCellDef> Equipment ID </th>
+      <td mat-cell *matCellDef="let element"> {{ element.equipmentid }} </td>
+    </ng-container>
+
+    <!-- Name -->
+    <ng-container matColumnDef="equipmentname">
+      <th mat-header-cell *matHeaderCellDef> Name </th>
+      <td mat-cell *matCellDef="let element"> {{ element.equipmentname }} </td>
+    </ng-container>
+
+    <!-- Status -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef> Status </th>
+      <td mat-cell *matCellDef="let element">
+        <span [ngClass]="{
+          'status-working': element.status === 'Working',
+          'status-maintenance': element.status === 'Under Maintenance'
+        }">{{ element.status }}</span>
+      </td>
+    </ng-container>
+
+    <!-- Failure Count -->
+    <ng-container matColumnDef="failureCount">
+      <th mat-header-cell *matHeaderCellDef> Failures </th>
+      <td mat-cell *matCellDef="let element"> {{ element.failureCount }} </td>
+    </ng-container>
+
+    <!-- Downtime -->
+    <ng-container matColumnDef="totalDowntime">
+      <th mat-header-cell *matHeaderCellDef> Downtime (hrs) </th>
+      <td mat-cell *matCellDef="let element"> {{ element.totalDowntime | number:'1.2-2' }} </td>
+    </ng-container>
+
+    <!-- Uptime -->
+    <ng-container matColumnDef="totalUptime">
+      <th mat-header-cell *matHeaderCellDef> Uptime (hrs) </th>
+      <td mat-cell *matCellDef="let element"> {{ element.totalUptime | number:'1.2-2' }} </td>
+    </ng-container>
+
+    <!-- MTTR -->
+    <ng-container matColumnDef="mttr">
+      <th mat-header-cell *matHeaderCellDef> MTTR </th>
+      <td mat-cell *matCellDef="let element"> {{ element.mttr | number:'1.2-2' }} </td>
+    </ng-container>
+
+    <!-- MTBF -->
+    <ng-container matColumnDef="mtbf">
+      <th mat-header-cell *matHeaderCellDef> MTBF </th>
+      <td mat-cell *matCellDef="let element"> {{ element.mtbf | number:'1.2-2' }} </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</mat-card>

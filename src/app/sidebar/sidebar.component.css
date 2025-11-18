@@ -1,0 +1,305 @@
+/* Sidebar Wrapper */
+.sidebar-wrapper {
+  display: flex;
+  flex-direction: column;
+  /* height: 100%; */
+  
+}
+
+.top-row {
+  background-color: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: flex-start; /* Align everything to the left */
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.top-row h4{
+  color: black;
+}
+
+.left-text {
+  color: #fff; /* Ensure the text is visible on dark background */
+  font-size: 16px;
+  margin-right: 10px; /* Space between text and button */
+}
+
+.toggle-btn {
+  background: #FEF3E0;
+  border: none;
+  color: red;
+  cursor: pointer;
+  /* font-size: 18px; */
+  /* padding: 8px; */
+  border-radius: 5px;
+  margin-left: 10px;
+}
+
+
+/* Second Row: Sidebar and Content Area */
+.main-layout {
+  display: flex;
+  height: calc(100vh - 50px); /* Rest of the screen height */
+  background-color: whitesmoke;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 210px;
+  background-color: white;
+  color: white;
+  padding: 10px;
+  transition: width 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* Collapsed Sidebar */
+.sidebar.collapsed {
+  width: 0;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden; /* Hide sidebar completely */
+}
+
+/* Content Area */
+.content-area {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto;
+  transition: margin-left 0.3s ease;
+
+}
+
+/* When Sidebar is collapsed, move content to full width */
+.sidebar.collapsed ~ .content-area {
+  margin-left: 0;
+  width: 100%; /* Make content full width when sidebar is collapsed */
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Aligns text & icon properly */
+  padding: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  color: black;
+  background-color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  gap: 5px; /* Adjust spacing between icon & text */
+}
+
+/* Reduce space between icon and text */
+.menu-item mat-icon:first-child {
+  flex-shrink: 0;
+  margin-right: 5px; /* Reduce margin to decrease space */
+}
+
+/* Fix submenu icons */
+.menu-item .submenu-icon {
+  margin-left: auto;
+}
+
+
+/* Active and Hover Styles */
+.menu-item:hover,
+.menu-item.active {
+  background: linear-gradient(45deg, #FF8C00, #FFD700);
+  border-radius: 10px;
+  color: linear-gradient(45deg, #FF8C00, #FFD700);
+}
+
+
+/* Submenu Styles */
+.submenu {
+  padding-left: 20px;
+  background-color: white;
+}
+
+.submenu-item {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #005CBB;
+}
+
+.submenu-item:hover {
+  color: linear-gradient(45deg, #FF8C00, #FFD700);
+}
+
+.submenu-item.active {
+  color: linear-gradient(45deg, #FF8C00, #FFD700);
+}
+.sidebar h4 {
+  color: black;
+}
+.menu-section h5 {
+color: black;
+font-size: small;
+}
+.divider {
+  margin: 15px 0;
+  border: 1px solid #ddd;
+}
+/* Sidebar Styles */
+.sidebar {
+  width: 210px;
+  background-color: white;
+  color: white;
+  padding: 10px;
+  transition: width 0.3s ease;
+  flex-shrink: 0;
+  overflow-y: auto; /* <-- Enable scrolling when content exceeds height */
+  max-height: calc(100vh - 50px); /* <-- Set max height to fit the screen */
+}
+
+/* Optional: Hide scrollbar for a cleaner look */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: #aaa;
+}
+/* Sidebar Link Styling */
+.menu-item,
+.submenu-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  color: black;
+  background-color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  gap: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* On Hover: Change background and text color */
+.menu-item:hover,
+.submenu-item:hover {
+  background-color: linear-gradient(45deg, #FF8C00, #FFD700);  /* Set hover background color */
+  color: orangered;  /* Set hover text color */
+}
+
+/* Active Link (when routerLinkActive is applied) */
+.menu-item.active,
+.submenu-item.active {
+  background-color:linear-gradient(45deg, #FF8C00, #FFD700);  /* Background when active */
+  color: linear-gradient(45deg, #FF8C00, #FFD700);  /* Text color when active */
+  font-weight: bold;  /* Optional: Bold text when active */
+}
+
+/* Active and Hover Effect for Links */
+.menu-item[routerLinkActive],
+.submenu-item[routerLinkActive] {
+  background-color: linear-gradient(45deg, #FF8C00, #FFD700); /* Active background color */
+  color: linear-gradient(45deg, #FF8C00, #FFD700); /* Active text color */
+}
+
+/* Optional: Active Hover Styling */
+.menu-item[routerLinkActive]:hover,
+.submenu-item[routerLinkActive]:hover {
+  background-color: linear-gradient(45deg, #FF8C00, #FFD700); /* Ensure it remains same when hovered */
+  color: linear-gradient(45deg, #FF8C00, #FFD700);
+}
+
+/* Optional: Remove underline from links */
+.menu-item a,
+.submenu-item a {
+  text-decoration: none;
+  color: inherit;  /* Ensure the link inherits the text color */
+}
+/* Top Row Styling */
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: linear-gradient(45deg, #FF8C00, #FFD700);
+  border-bottom: 1px solid #ddd;
+}
+
+/* Title stays on the left */
+.app-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  padding-left: 30PX;
+}
+
+/* Button container to align items to the right */
+.button-container {
+  display: flex;
+  align-items: center;
+  gap: 0px; /* Space between buttons */
+  /* background-color: #f3571e; */
+}
+
+/* Toggle button styling */
+.toggle-btn {
+  background-color: #ffa600;  /* ✅ Light gray background */
+  border: 1px solid #ccc;     /* ✅ Soft gray border */
+  cursor: pointer;
+  font-size: 18px;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;          /* ✅ Slightly increased horizontal padding */
+  border-radius: 4px;         /* ✅ Rounded corners for modern look */
+  transition: background-color 0.3s, border-color 0.3s; /* ✅ Smooth transitions */
+}
+
+.toggle-btn:hover {
+  background-color: #e0e0e0;  /* ✅ Darker on hover */
+  border-color: #999;         /* ✅ Slightly darker border on hover */
+}
+
+
+/* Logout button styling */
+.logout-btn {
+  background-color: white;
+  padding: 5px 15px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.logout-btn:hover {
+
+  background-color: #FEF3E0;
+  color: #FF4500;
+}
+
+/* Optional: Icon styling for both buttons */
+mat-icon {
+  font-size: 20px;
+  vertical-align: middle;
+}
+.btn-fix-right {
+  position: absolute;
+  right: 180px;
+  top: 10px; /* or adjust as needed */
+  /* background-color: #e0e0e0;
+  color: #000000; */
+}
+
+

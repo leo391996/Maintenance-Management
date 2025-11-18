@@ -1,0 +1,140 @@
+/* ===========================
+   🎨 Container Styling
+=========================== */
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* min-height: 100vh; */
+  /* background: linear-gradient(to right, #74ebd5, #acb6e5); */
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* ===========================
+   🎨 Card Styling
+=========================== */
+.register-card {
+  width: 100%;
+  max-width: 900px; /* Set max width for large screens */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+  background: white;
+  text-align: center;
+}
+
+/* ===========================
+   🎨 Title Style
+=========================== */
+.title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* ===========================
+   🎨 Form Fields Styling
+=========================== */
+mat-form-field {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+/* Input & Select Enhancements */
+input[matInput], mat-select {
+  width: 100%;
+  padding: 10px;
+}
+
+/* ===========================
+   🎨 Submit Button
+=========================== */
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 16px;
+  background: linear-gradient(135deg, #4caf50, #66bb6a);
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background: linear-gradient(135deg, #388e3c, #43a047);
+}
+
+/* ===========================
+   🎨 Terms Checkbox Styling
+=========================== */
+mat-checkbox {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+/* ===========================
+   🎨 Dialog Close Button
+=========================== */
+mat-dialog-actions {
+  margin-top: 15px;
+}
+
+/* ===========================
+   🎨 Responsive Design
+=========================== */
+@media (max-width: 768px) {
+  .register-card {
+    padding: 20px;
+    width: 90%;
+  }
+
+  button[type="submit"] {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 22px;
+  }
+
+  button[type="submit"] {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+/* Custom Button Styles */
+::ng-deep .custom-btn {
+  background-color: #afa04c !important; /* Custom color */
+  color: white !important;
+  font-weight: bold;
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+/* Hover effect */
+::ng-deep .custom-btn:hover {
+  background-color: #c5bab6 !important;
+}
+
+/* Disabled button styling */
+::ng-deep .custom-btn:disabled {
+  background-color: #b0b0b0 !important;
+  color: #f1f1f1;
+  cursor: not-allowed;
+}
+/* Success Snackbar */
+.snackbar-success {
+  background-color: #4caf50;
+  color: white;
+}
+
+/* Error Snackbar */
+.snackbar-error {
+  background-color: #f44336;
+  color: white;
+}

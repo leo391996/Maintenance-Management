@@ -1,0 +1,182 @@
+<div class="user-details-container">
+  <!-- <button mat-icon-button class="close-btn" (click)="dialogRef.close()" aria-label="Close">
+    <mat-icon>cancel_presentation</mat-icon>
+  </button> -->
+    <div class="dialog-container">
+      <!-- Work Order Details -->
+<h2>Work Order Details</h2>
+<table class="details-table">
+  <thead>
+    <tr>
+      <th>Workorder ID</th>
+      <th>Workorder Type</th>
+      <th>Assigned User</th>
+      <th>Priority</th>
+      <th>Due Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>{{ data.workorderid }}</td>
+      <td>{{ data.workordertype }}</td>
+      <td>{{ data.assignedto }}</td>
+      <td>{{ data.priority }}</td>
+      <td>{{ data.duedate }}</td>
+    </tr>
+  </tbody>
+</table>
+
+      <!-- Equipment Details -->
+<h2>Equipment Details</h2>
+<table class="details-table">
+  <thead>
+    <tr>
+      <th>Equipment ID</th>
+      <th>Department</th>
+      <th>Location</th>
+      <th>Group Name</th>
+      <th>Sparepart Code</th>
+      <th>Sparepart Name</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>{{ data.equipmentid }}</td>
+      <td>{{ data.department }}</td>
+      <td>{{ data.equipmentlocation }}</td>
+      <td>{{ data.groupname }}</td>
+      <td>{{ data.sparepartcode }}</td>
+      <td>{{ data.sparepartname }}</td>
+    </tr>
+  </tbody>
+</table>
+
+      <!-- Technician Details -->
+<h2>Technician Details</h2>
+<table class="details-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>{{ data.fullname }}</td>
+      <td>{{ data.email }}</td>
+      <td>{{ data.phone }}</td>
+    </tr>
+  </tbody>
+</table>
+
+    <div class="dialog-content">
+      <h2>Work Order History</h2>
+      <table *ngIf="workorderHistory.length > 0" class="history-table">
+        <thead>
+          <tr>
+            <th>Workorder ID</th>
+            <th>Workorder Name</th>
+            <th>Status</th>
+            <th>Remarks</th>
+            <th>Last Updated date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of workorderHistory">
+            <td>{{ item.workorderid }}</td>
+            <td>{{ item.workordertype}}</td>
+            <td>{{ item.status }}</td>
+            <td>{{ item.commands }}</td>
+            <td>{{ item.updatedAt }}</td>
+            <!-- <td>{{ item.updatedAt | date: 'short' }}</td> -->
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="workorderHistory.length === 0">No history found for this equipment.</p>
+    </div> 
+
+  <div class="form-history-wrapper">
+<!-- technician -->
+
+
+
+
+    <!-- <form (ngSubmit)="submitForm()" class="form-container"> -->
+      
+<form (ngSubmit)="submitForm()" class="form-container">
+
+  <div class="input-group">
+    <label for="status">Status:</label>
+    <select id="status" [(ngModel)]="status" name="status" required>
+      <!-- Pending -->
+      <option *ngIf="userDesignation === 'admin' || userDesignation === 'manager' || userDesignation === 'supervisor'" value="Pending">
+        Pending
+      </option>
+
+      <!-- In Progress (Visible to all) -->
+      <option value="In Progress">In Progress</option>
+
+      <!-- Completed -->
+      <option *ngIf="userDesignation !== 'admin' && userDesignation !== 'manager' && userDesignation !== 'supervisor' ? false : true" value="Completed">
+        Completed
+      </option>
+      <option *ngIf="userDesignation === 'technician'" value="Completed">Completed</option>
+
+      <!-- Reopening -->
+      <option *ngIf="userDesignation === 'admin' || userDesignation === 'manager' || userDesignation === 'supervisor'" value="Reopening">
+        Reopening
+      </option>
+
+      <!-- Closed -->
+      <option *ngIf="userDesignation === 'admin' || userDesignation === 'manager'" value="Closed">
+        Closed
+      </option>
+    </select>
+  </div>
+
+  <div class="input-group">
+    <label>Commands:</label>
+    <textarea [(ngModel)]="commands" name="commands" placeholder="Enter commands"></textarea>
+  </div>
+
+  <div class="input-group file-upload">
+    <label>Upload Image:</label>
+    <input type="file" (change)="onFileChange($event)" />
+  </div>
+
+  <div class="button-group">
+    <button type="submit" [disabled]="isLoading" (click)="onSubmitButtonClick()">Submit</button>
+    <button mat-button class="close" type="button" (click)="closeDialog()">Close</button>
+  </div>
+
+</form>
+
+
+      <div class="history-container">
+        <h2>Status History</h2>
+<table *ngIf="statushistory.history && statushistory.history.length > 0" class="history-table">
+  <thead>
+    <tr>
+      <th>Time</th>
+      <th>Status</th>
+      <th>Commands</th>
+      <th>User ID</th>
+      <th>Fullname</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let h of statushistory.history">
+      <td>{{ h.timestamp | date: 'dd/MM/yyyy, h:mm a' }}</td>
+      <td>{{ h.status || 'N/A' }}</td>
+      <td>{{ h.commands }}</td>
+      <td>{{ h.createdBy?.userId }}</td>
+      <td>{{ h.createdBy?.fullname }}</td>
+    </tr>
+  </tbody>
+</table>
+
+      </div>
+    </div>
+  </div>
+</div>

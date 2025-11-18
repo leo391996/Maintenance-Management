@@ -1,0 +1,273 @@
+<div class="container">
+  <mat-tab-group>
+    <mat-tab label="Add New">
+      <h2>Spareparts: New Spareparts</h2>
+      <form [formGroup]="sparepartsForm" (ngSubmit)="submitForm()">
+        <div class="equipment-header">
+          <div class="equipment-img">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdA2_nn42f0e7_iW-AayKVPLaTehL8Xx3Zyw&s" alt="Equipment">
+          </div>
+          <mat-form-field appearance="outline">
+            <mat-label>SparePart Code</mat-label>
+            <input matInput formControlName="sparepartcode"  [attr.disabled]="true" readonly>
+            <mat-error *ngIf="sparepartsForm.get('sparepartcode')?.hasError('required')">
+              SparePart Code is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Spareparts Name</mat-label>
+            <input matInput formControlName="sparepartsname">
+            <mat-error *ngIf="sparepartsForm.get('sparepartsname')?.hasError('required')">
+              Spareparts Name is required
+            </mat-error>
+          </mat-form-field>
+          
+        </div>
+
+        <div class="tab-content"> 
+          <h3>General Information</h3>
+
+          <div class="form-grid">
+
+            <mat-form-field appearance="outline">
+              <mat-label>Department</mat-label>
+              <mat-select formControlName="department">
+                <mat-option *ngFor="let dept of departments" [value]="dept.value">{{ dept.viewValue }}</mat-option>
+              </mat-select>
+              <mat-error *ngIf="sparepartsForm.get('department')?.invalid && sparepartsForm.get('department')?.touched">
+                Please select a department.
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Group Names</mat-label>
+              <mat-select formControlName="groupname">
+                <mat-option *ngFor="let groupname of groupnames" [value]="groupname">
+                  {{ groupname }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="sparepartsForm.get('groupname')?.invalid && sparepartsForm.get('groupname')?.touched">
+                Please select a Group Name.
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Notes</mat-label>
+            <textarea matInput rows="4" formControlName="notes"></textarea>
+            <mat-error *ngIf="sparepartsForm.get('notes')?.hasError('required')">
+              Notes is required
+            </mat-error>
+          </mat-form-field>
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Make</mat-label>
+              <mat-select formControlName="make">
+                <mat-option *ngFor="let make of makes" [value]="make.value">
+                  {{ make.viewValue }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="sparepartsForm.get('make')?.invalid && sparepartsForm.get('make')?.touched">
+                Please select a Make.
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Supplier</mat-label>
+              <mat-select formControlName="suplier">
+                <mat-option *ngFor="let supplier of suppliers" [value]="supplier.value">
+                  {{ supplier.viewValue }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="sparepartsForm.get('suplier')?.invalid && sparepartsForm.get('suplier')?.touched">
+                Please select a Supplier.
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Model</mat-label>
+              <input matInput formControlName="model">
+              <mat-error *ngIf="sparepartsForm.get('model')?.hasError('required')">
+                Model is required
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Serial Number</mat-label>
+              <input matInput formControlName="serialnumber">
+              <mat-error *ngIf="sparepartsForm.get('serialnumber')?.hasError('required')">
+                Serial Number is required
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <div class="form-grid">
+            <!-- Equipment ID Dropdown -->
+            <mat-form-field appearance="outline">
+              <mat-label>Equipment Id</mat-label>
+              <mat-select
+                formControlName="equipmentid"
+                (selectionChange)="onEquipmentSelect($event.value)"
+              >
+                <mat-option
+                  *ngFor="let equipment of Equipmentdata"
+                  [value]="equipment.equipmentid"
+                >
+                  {{ equipment.equipmentid }}
+                </mat-option>
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  sparepartsForm.get('equipmentid')?.invalid &&
+                  sparepartsForm.get('equipmentid')?.touched
+                "
+              >
+                Please select an Equipment ID.
+              </mat-error>
+            </mat-form-field>
+          
+            <!-- Equipment Name Input (Auto-filled) -->
+            <mat-form-field appearance="outline">
+              <mat-label>Equipment Name</mat-label>
+              <input
+                matInput
+                formControlName="equipmentname"
+                readonly
+                [value]="selectedEquipmentName || ''"
+              />
+              <mat-error
+                *ngIf="
+                  sparepartsForm.get('equipmentname')?.invalid &&
+                  sparepartsForm.get('equipmentname')?.touched
+                "
+              >
+                Equipment Name is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+          
+          
+          <button mat-button color="accent" class="savebutton" type="submit" [disabled]="sparepartsForm.invalid">Save</button>
+        </div>
+      </form>
+    </mat-tab>
+    <mat-tab label="List">
+<div class="table-responsive">      
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 custom-table">
+    
+        <!-- Spare Part Code Column -->
+        <ng-container matColumnDef="sparepartcode">
+          <th mat-header-cell *matHeaderCellDef> Spare Part Code </th>
+          <td mat-cell *matCellDef="let element">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter Spare Part Code</mat-label>
+              <input matInput [(ngModel)]="element.sparepartcode">
+            </mat-form-field>
+          </td>
+        </ng-container>
+      
+        <ng-container matColumnDef="sparepartid">
+          <th mat-header-cell *matHeaderCellDef> Spare Part ID </th>
+          <td mat-cell *matCellDef="let element">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter Spare Part ID</mat-label>
+              <input matInput [(ngModel)]="element.sparepartid">
+            </mat-form-field>
+          </td>
+        </ng-container>
+      
+        <ng-container matColumnDef="sparepartsname">
+          <th mat-header-cell *matHeaderCellDef> Spare Part Name </th>
+          <td mat-cell *matCellDef="let element">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter Spare Part Name</mat-label>
+              <input matInput [(ngModel)]="element.sparepartsname">
+            </mat-form-field>
+          </td>
+        </ng-container>
+      
+        <ng-container matColumnDef="department">
+          <th mat-header-cell *matHeaderCellDef> Department </th>
+          <td mat-cell *matCellDef="let element">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter Department</mat-label>
+              <input matInput [(ngModel)]="element.department">
+            </mat-form-field>
+          </td>
+        </ng-container>
+      
+        <ng-container matColumnDef="groupname">
+          <th mat-header-cell *matHeaderCellDef> Group Name </th>
+          <td mat-cell *matCellDef="let element">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter Group Name</mat-label>
+              <input matInput [(ngModel)]="element.groupname">
+            </mat-form-field>
+          </td>
+        </ng-container>
+      
+        <ng-container matColumnDef="make">
+          <th mat-header-cell *matHeaderCellDef> Make </th>
+          <td mat-cell *matCellDef="let element">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter Make</mat-label>
+              <input matInput [(ngModel)]="element.make">
+            </mat-form-field>
+          </td>
+        </ng-container>
+      
+        <ng-container matColumnDef="suplier">
+          <th mat-header-cell *matHeaderCellDef> Supplier </th>
+          <td mat-cell *matCellDef="let element">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter Supplier</mat-label>
+              <input matInput [(ngModel)]="element.suplier">
+            </mat-form-field>
+          </td>
+        </ng-container>
+      
+        <ng-container matColumnDef="model">
+          <th mat-header-cell *matHeaderCellDef> Model </th>
+          <td mat-cell *matCellDef="let element">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter Model</mat-label>
+              <input matInput [(ngModel)]="element.model">
+            </mat-form-field>
+          </td>
+        </ng-container>
+      
+        <ng-container matColumnDef="serialnumber">
+          <th mat-header-cell *matHeaderCellDef> Serial Number </th>
+          <td mat-cell *matCellDef="let element">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter Serial Number</mat-label>
+              <input matInput [(ngModel)]="element.serialnumber">
+            </mat-form-field>
+          </td>
+        </ng-container>
+      
+        <ng-container matColumnDef="notes">
+          <th mat-header-cell *matHeaderCellDef> Notes </th>
+          <td mat-cell *matCellDef="let element">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter Notes</mat-label>
+              <input matInput [(ngModel)]="element.notes">
+            </mat-form-field>
+          </td>
+        </ng-container>
+      
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef> Actions </th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-raised-button color="primary" (click)="updateEquipment(element)">Update</button>
+            <button mat-raised-button color="warn" (click)="deleteEquipment(element)">Delete</button>
+          </td>
+        </ng-container>
+      
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+    <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+  </mat-tab>
+  </mat-tab-group>
+</div>

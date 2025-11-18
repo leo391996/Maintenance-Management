@@ -1,0 +1,495 @@
+<div class="container">
+  <mat-tab-group>
+    <mat-tab label="Add New">
+      <h2>Add New Equipment</h2>
+      <form [formGroup]="userForm" (ngSubmit)="submitForm()">
+        <div class="equipment-header">
+          <div class="equipment-img">
+            <img src="https://blog.japanesecartrade.com/wp-content/uploads/2021/07/Types-of-Construction-Mining-Agricultural-Machinery.jpg" alt="Equipment">
+          </div>
+        
+          <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+            <mat-label>Equipment ID</mat-label>
+            <input matInput formControlName="equipmentid" placeholder="Enter Equipment ID" />
+            <mat-error *ngIf="userForm.get('equipmentid')?.invalid && userForm.get('equipmentid')?.touched">
+              Enter the Equipment ID
+            </mat-error>
+          </mat-form-field>
+        
+          <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+            <mat-label>Equipment Name</mat-label>
+            <input matInput formControlName="equipmentname" placeholder="Enter your equipment name" />
+            <mat-error *ngIf="userForm.get('equipmentname')?.invalid && userForm.get('equipmentname')?.touched">
+              Enter the Equipment Name
+            </mat-error>
+          </mat-form-field>
+        </div>
+        
+        
+        
+        <div class="tab-content"> 
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Department</mat-label>
+              <mat-select formControlName="department">
+                <mat-option *ngFor="let dept of departments" [value]="dept.value">{{ dept.viewValue }}</mat-option>
+              </mat-select>
+              <mat-error *ngIf="userForm.get('department')?.invalid && userForm.get('department')?.touched">
+                Please select a department.
+              </mat-error>
+            </mat-form-field>
+          
+            <!-- <mat-form-field appearance="outline">
+              <mat-label>Make</mat-label>
+              <input matInput formControlName="make" placeholder="Enter your equipment make" />
+              <mat-error *ngIf="userForm.get('make')?.invalid && userForm.get('make')?.touched">
+                Enter the Equipment Make
+              </mat-error>
+            </mat-form-field> -->
+
+
+
+            <mat-form-field appearance="outline">
+              <mat-label>Make</mat-label>
+              <mat-select formControlName="make">
+                <mat-option *ngFor="let dept of makes" [value]="dept.value">{{ dept.viewValue }}</mat-option>
+              </mat-select>
+              <mat-error *ngIf="userForm.get('make')?.invalid && userForm.get('make')?.touched">
+                Please select a Make.
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Model Number</mat-label>
+            <input matInput formControlName="modelno"/>
+            <mat-error *ngIf="userForm.get('modelno')?.invalid && userForm.get('modelno')?.touched">
+              Enter the Equipment Model Number
+            </mat-error>
+          </mat-form-field> -->
+          <!-- 🔧 Model Number Field -->
+           <!-- 🔧 Model Number Input -->
+<mat-form-field appearance="outline" class="full-width">
+<mat-label>Model Number</mat-label>
+<input matInput formControlName="modelno"  placeholder="Enter Equipment Model Number" />
+<mat-error *ngIf="userForm.get('modelno')?.invalid && userForm.get('modelno')?.touched">
+  Enter a valid Equipment Model Number
+</mat-error>
+</mat-form-field>
+        
+          <!-- <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Supplier</mat-label>
+            <input matInput formControlName="suplier" placeholder="Enter your equipment supplier" />
+            <mat-error *ngIf="userForm.get('suplier')?.invalid && userForm.get('suplier')?.touched">
+              Enter the Equipment Supplier
+            </mat-error>
+          </mat-form-field> -->
+
+
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Supplier</mat-label>
+              <mat-select formControlName="suplier">
+                <mat-option *ngFor="let dept of suppliers" [value]="dept.value">{{ dept.viewValue }}</mat-option>
+              </mat-select>
+              <mat-error *ngIf="userForm.get('suplier')?.invalid && userForm.get('suplier')?.touched">
+                Please select a Suplier.
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+
+        
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Purchase Date</mat-label>
+              <input matInput [matDatepicker]="purchasePicker" formControlName="purchasedate" placeholder="Select Purchase Date" />
+              <mat-datepicker-toggle matIconSuffix [for]="purchasePicker"></mat-datepicker-toggle>
+              <mat-datepicker #purchasePicker></mat-datepicker>
+              <mat-error *ngIf="userForm.get('purchasedate')?.invalid && userForm.get('purchasedate')?.touched">
+                Enter a valid Purchase Date
+              </mat-error>
+            </mat-form-field>
+          
+            <mat-form-field appearance="outline">
+              <mat-label>Installation Date</mat-label>
+              <input matInput [matDatepicker]="installationPicker" formControlName="installationdate" placeholder="Select Installation Date" />
+              <mat-datepicker-toggle matIconSuffix [for]="installationPicker"></mat-datepicker-toggle>
+              <mat-datepicker #installationPicker></mat-datepicker>
+              <mat-error *ngIf="userForm.get('installationdate')?.invalid && userForm.get('installationdate')?.touched">
+                Enter a valid Installation Date
+              </mat-error>
+            </mat-form-field>
+          </div>
+          
+        
+          <mat-label>Warranty</mat-label>
+          <mat-radio-group formControlName="warranty">
+            <mat-radio-button value="yes">Yes</mat-radio-button>
+            <mat-radio-button value="no">No</mat-radio-button>
+          </mat-radio-group>
+        
+          <div *ngIf="userForm.get('warranty')?.value === 'yes'">
+            <div class="form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Warranty From</mat-label>
+                <input matInput [matDatepicker]="warrantyFromPicker" formControlName="warrantyFrom" placeholder="Start Date" />
+                <mat-datepicker-toggle matIconSuffix [for]="warrantyFromPicker"></mat-datepicker-toggle>
+                <mat-datepicker #warrantyFromPicker></mat-datepicker>
+                <mat-error *ngIf="userForm.get('warrantyFrom')?.invalid && userForm.get('warrantyFrom')?.touched">
+                  Enter a valid start date
+                </mat-error>
+              </mat-form-field>
+            
+              <mat-form-field appearance="outline">
+                <mat-label>Warranty To</mat-label>
+                <input matInput [matDatepicker]="warrantyToPicker" formControlName="warrantyTo" placeholder="End Date" />
+                <mat-datepicker-toggle matIconSuffix [for]="warrantyToPicker"></mat-datepicker-toggle>
+                <mat-datepicker #warrantyToPicker></mat-datepicker>
+                <mat-error *ngIf="userForm.get('warrantyTo')?.invalid && userForm.get('warrantyTo')?.touched">
+                  Enter a valid end date
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+        
+
+          <div class="form-grid">
+
+
+            <mat-form-field appearance="outline">
+              <mat-label>Maintenance Date</mat-label>
+              <mat-select formControlName="maintenancedate">
+                <mat-option *ngFor="let dept of maintenance" [value]="dept.value">{{ dept.viewValue }}</mat-option>
+              </mat-select>
+              <mat-error *ngIf="userForm.get('maintenancedate')?.invalid && userForm.get('maintenancedate')?.touched">
+                Please select a Maintenance Date.
+              </mat-error>
+            </mat-form-field>
+
+
+
+            <mat-form-field appearance="outline">
+              <mat-label>Maintenance Priority</mat-label>
+              <mat-select formControlName="maintenancepriority">
+                <mat-option *ngFor="let dept of maintenancepriority" [value]="dept.value">{{ dept.viewValue }}</mat-option>
+              </mat-select>
+              <mat-error *ngIf="userForm.get('maintenancepriority')?.invalid && userForm.get('maintenancepriority')?.touched">
+                Please select a Maintenance Priority.
+              </mat-error>
+            </mat-form-field>
+          
+ 
+          </div>
+
+
+                                        <mat-label>Expriation</mat-label>
+          <mat-radio-group formControlName="expriation">
+            <mat-radio-button value="yes">Yes</mat-radio-button>
+            <mat-radio-button value="no">No</mat-radio-button>
+          </mat-radio-group>
+          <div *ngIf="userForm.get('expriation')?.value === 'yes'">
+            <div class="form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Expriation From</mat-label>
+                <input matInput [matDatepicker]="expriationFromPicker" formControlName="expriationFrom" placeholder="Start Date" />
+                <mat-datepicker-toggle matIconSuffix [for]="expriationFromPicker"></mat-datepicker-toggle>
+                <mat-datepicker #expriationFromPicker></mat-datepicker>
+                <mat-error *ngIf="userForm.get('expriationFrom')?.invalid && userForm.get('expriationFrom')?.touched">
+                  Enter a valid start date
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Expriation To</mat-label>
+                <input matInput [matDatepicker]="expriationToPicker" formControlName="expriationTo" placeholder="End Date" />
+                <mat-datepicker-toggle matIconSuffix [for]="expriationToPicker"></mat-datepicker-toggle>
+                <mat-datepicker #expriationToPicker></mat-datepicker>
+                <mat-error *ngIf="userForm.get('expriationTo')?.invalid && userForm.get('expriationTo')?.touched">
+                  Enter a valid end date
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Location</mat-label>
+            <input matInput formControlName="location" placeholder="Enter your equipment Location" />
+            <mat-error *ngIf="userForm.get('location')?.invalid && userForm.get('location')?.touched">
+              Enter the Equipment Location
+            </mat-error>
+          </mat-form-field>
+        
+
+          <mat-form-field appearance="outline">
+            <mat-label>Group Name</mat-label>
+            <mat-select formControlName="groupname">
+              <mat-option *ngFor="let dept of groups" [value]="dept.value">{{ dept.viewValue }}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="userForm.get('groupname')?.invalid && userForm.get('groupname')?.touched">
+              Please select a groupname.
+            </mat-error>
+          </mat-form-field>
+
+
+          <mat-label>User Manual</mat-label>
+          <mat-radio-group formControlName="usermanual">
+            <mat-radio-button value="yes">Yes</mat-radio-button>
+            <mat-radio-button value="no">No</mat-radio-button>
+          </mat-radio-group>
+
+            <!-- 📄 usermanual URL Field with Upload Button -->
+            <div class="form-grid">
+         <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Manual1</mat-label>
+          <input matInput formControlName="usermanual1" placeholder="Equipment Manual URL" readonly />
+          <!-- <input matInput formControlName="manual" placeholder="Equipment Manual URL" readonly /> -->
+        </mat-form-field>
+
+          
+         <!-- 📄 Manual URL Field with Upload Button -->
+         <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Manual2</mat-label>
+          <input matInput formControlName="manual" placeholder="Equipment Manual URL" readonly />
+        
+          <button mat-icon-button matSuffix (click)="openUploadDialog()" matTooltip="Upload Manual">
+            <mat-icon>cloud_upload</mat-icon>
+          </button>
+        </mat-form-field>
+            </div>
+        
+
+            <div formArrayName="spareparts">
+              <div *ngFor="let sparepart of spareparts.controls; let i = index" [formGroupName]="i" class="form-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Sparepart Code</mat-label>
+                  <mat-select formControlName="sparepartcode" (selectionChange)="onSparepartChange($event.value, i)">
+                    <mat-option *ngFor="let part of sparepartsdata" [value]="part.sparepartcode">
+                      {{ part.sparepartcode }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+            
+                <mat-form-field appearance="outline" style="width: 250px;" class="small-input">
+                  <mat-label>Sparepart Name</mat-label>
+                  <input matInput formControlName="sparepartname" placeholder="Sparepart Name" />
+                </mat-form-field>
+            
+                <button mat-icon-button color="warn" (click)="removeSparepart(i)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </div>
+            
+            <button mat-raised-button color="primary" (click)="addSparepart()">Add Sparepart</button>
+            
+          
+ 
+          <!-- <button mat-button color="accent" class="savebutton" type="submit" [disabled]="userForm.invalid">
+            Register
+          </button> -->
+
+          <button mat-button color="accent"  type="submit" [disabled]="userForm.invalid">
+              Register
+            </button>
+        </div>
+      </form>
+    </mat-tab>
+    <mat-tab label="List">
+      <mat-toolbar class="header">
+        <div class="search-bar">
+          <span>Filter Equipment</span>
+          <mat-form-field appearance="outline">
+            <mat-label>Filter</mat-label>
+            <input
+              matInput
+              placeholder="Search by ID, department or make"
+              (keyup)="applyFilter($event)"
+            />
+          </mat-form-field>
+        </div>
+      </mat-toolbar>
+        <!-- your-component.component.html -->
+<div class="table-responsive">
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8 styled-table">
+
+<ng-container matColumnDef="equipmentid">
+  <th mat-header-cell *matHeaderCellDef> Equipment Id </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <input matInput [(ngModel)]="equipment.equipmentid" />
+    </mat-form-field>
+  </td>
+</ng-container>
+
+<ng-container matColumnDef="equipmentname">
+  <th mat-header-cell *matHeaderCellDef> Equipment Name </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <input matInput [(ngModel)]="equipment.equipmentname" />
+    </mat-form-field>
+  </td>
+</ng-container>
+
+<ng-container matColumnDef="department">
+  <th mat-header-cell *matHeaderCellDef> Department </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <input matInput [(ngModel)]="equipment.department" />
+    </mat-form-field>
+  </td>
+</ng-container>
+
+<ng-container matColumnDef="make">
+  <th mat-header-cell *matHeaderCellDef> Make </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <input matInput [(ngModel)]="equipment.make" />
+    </mat-form-field>
+  </td>
+</ng-container>
+
+<ng-container matColumnDef="modelno">
+  <th mat-header-cell *matHeaderCellDef> Model Number </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <input matInput [(ngModel)]="equipment.modelno" />
+    </mat-form-field>
+  </td>
+</ng-container>
+
+<ng-container matColumnDef="suplier">
+  <th mat-header-cell *matHeaderCellDef> Supplier </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <input matInput [(ngModel)]="equipment.suplier" />
+    </mat-form-field>
+  </td>
+</ng-container>
+<ng-container matColumnDef="purchasedate">
+  <th mat-header-cell *matHeaderCellDef> Purchase Date </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <!-- Bind to the model, ensure it's a valid Date object -->
+      <input matInput [matDatepicker]="picker1" [(ngModel)]="equipment.purchasedate" [value]="equipment.purchasedate | date: 'dd/MM/yyyy'" />
+      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+      <mat-datepicker #picker1></mat-datepicker>
+    </mat-form-field>
+  </td>
+
+
+  
+</ng-container>
+
+<ng-container matColumnDef="installationdate">
+  <th mat-header-cell *matHeaderCellDef>Installation Date </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <!-- Bind to the model, ensure it's a valid Date object -->
+      <input matInput [matDatepicker]="picker1" [(ngModel)]="equipment.installationdate" [value]="equipment.installationdate | date: 'dd/MM/yyyy'" />
+      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+      <mat-datepicker #picker1></mat-datepicker>
+    </mat-form-field>
+  </td>
+
+
+  
+</ng-container>
+
+<ng-container matColumnDef="warrantyFrom">
+  <th mat-header-cell *matHeaderCellDef> Warranty From </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <!-- Bind to the model, ensure it's a valid Date object -->
+      <input matInput [matDatepicker]="picker2" [(ngModel)]="equipment.warrantyFrom" [value]="equipment.warrantyFrom | date: 'dd/MM/yyyy'" />
+      <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+      <mat-datepicker #picker2></mat-datepicker>
+    </mat-form-field>
+  </td>
+</ng-container>
+
+<ng-container matColumnDef="warrantyTo">
+  <th mat-header-cell *matHeaderCellDef> Warranty To </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <!-- Bind to the model, ensure it's a valid Date object -->
+      <input matInput [matDatepicker]="picker3" [(ngModel)]="equipment.warrantyTo" [value]="equipment.warrantyTo | date: 'dd/MM/yyyy'" />
+      <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+      <mat-datepicker #picker3></mat-datepicker>
+    </mat-form-field>
+  </td>
+</ng-container>
+
+
+
+<ng-container matColumnDef="maintenancedate">
+  <th mat-header-cell *matHeaderCellDef> Maintenance Date </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <input matInput [(ngModel)]="equipment.maintenancedate" />
+    </mat-form-field>
+  </td>
+</ng-container>
+
+<!-- **FIXED: Removed duplicate definition for maintenancepriority** -->
+<ng-container matColumnDef="maintenancepriority">
+  <th mat-header-cell *matHeaderCellDef> Maintenance Priority </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <input matInput [(ngModel)]="equipment.maintenancepriority" />
+    </mat-form-field>
+  </td>
+</ng-container>
+
+<ng-container matColumnDef="location">
+  <th mat-header-cell *matHeaderCellDef> Maintenance Location </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <input matInput [(ngModel)]="equipment.location" />
+    </mat-form-field>
+  </td>
+</ng-container>
+
+<ng-container matColumnDef="groupname">
+  <th mat-header-cell *matHeaderCellDef> Group Name </th>
+  <td mat-cell *matCellDef="let equipment">
+    <mat-form-field appearance="outline">
+      <input matInput [(ngModel)]="equipment.groupname" />
+    </mat-form-field>
+  </td>
+</ng-container>
+
+<!-- <ng-container matColumnDef="manual">
+  <th mat-header-cell *matHeaderCellDef> Manual </th>
+  <td mat-cell *matCellDef="let equipment">
+    <a [href]="equipment.manual || usermanual1 " target="_blank" *ngIf="equipment.manual">
+      View Manual
+    </a>
+  </td>
+</ng-container> -->
+<ng-container matColumnDef="manual">
+  <th mat-header-cell *matHeaderCellDef> Manual </th>
+  <td mat-cell *matCellDef="let equipment">
+    <a 
+      [href]="equipment.manual || equipment.usermanual1" 
+      target="_blank" 
+      *ngIf="equipment.manual || equipment.usermanual1">
+      View Manual
+    </a>
+  </td>
+</ng-container>
+<ng-container matColumnDef="actions">
+  <th mat-header-cell *matHeaderCellDef> Actions </th>
+  <td mat-cell *matCellDef="let equipment">
+    <button mat-button (click)="updateEquipment(equipment)">Update</button>
+    <button mat-button (click)="deleteEquipment(equipment)">Delete</button>
+  </td>
+</ng-container>
+<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+</div>
+<mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+    </mat-tab>
+  </mat-tab-group>
+</div>

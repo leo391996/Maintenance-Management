@@ -1,0 +1,134 @@
+<!-- Sidebar Wrapper -->
+<div class="sidebar-wrapper">
+  <!-- Top Row: Toggle Button and Logout -->
+  <div class="top-row">
+    <!-- Container to align buttons to the right -->
+    <div class="button-container">
+      <!-- App Title -->
+      <h4 class="app-title">OptiMES CMMS</h4>
+      <!-- Menu Button -->
+      <button (click)="toggleSidebar()" class="toggle-btn">
+        <mat-icon>{{ isCollapsed ? 'menu' : 'arrow_back' }}</mat-icon>
+      </button>
+    </div>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<button type="button" class="btn btn-outline-primary btn-fix-right" onclick="window.open('https://optimes.onrender.com', '_blank')">
+  <i class="bi bi-shield-check"></i> Safety Management
+</button>
+
+
+   
+    <!-- Logout Button -->
+    <button mat-button class="logout-btn" (click)="onLogout()">
+      <mat-icon>logout</mat-icon> Logout
+    </button>
+  </div>
+
+  <!-- Second Row: Sidebar and Content -->
+  <div class="main-layout">
+
+
+
+
+    <div class="sidebar" [ngClass]="{ 'collapsed': isCollapsed }">
+
+      <!-- Calendar (Visible to all) -->
+      <div class="menu-section">
+        <li (click)="loadComponent('calendar')" class="menu-item">
+          <mat-icon>event</mat-icon>
+          <span>Calendar</span>
+        </li>
+      </div>
+    
+      <!-- Asset Section (Only Admin) -->
+      <div class="menu-section" *ngIf="userDesignation === 'admin'">
+        <li (click)="toggleSubmenu('asset')" class="menu-item" [ngClass]="{ 'active': isAssetOpen }">
+          <mat-icon>inventory</mat-icon>
+          <span>Asset</span>
+          <mat-icon class="submenu-icon">{{ isAssetOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+        <ul *ngIf="isAssetOpen" class="submenu">
+          <li (click)="loadComponent('equipment')" class="submenu-item">
+            <mat-icon>engineering</mat-icon>
+            <span>Equipment</span>
+          </li>
+          <li (click)="loadComponent('spareparts')" class="submenu-item">
+            <mat-icon>settings_applications</mat-icon>
+            <span>Spareparts</span>
+          </li>
+          <li (click)="loadComponent('supplier')" class="submenu-item">
+            <mat-icon>storefront</mat-icon>
+            <span>Supplier</span>
+          </li>
+      <li (click)="loadComponent('AssetDashboard')" class="submenu-item">
+            <mat-icon>storefront</mat-icon>
+            <span>Dashboard</span>
+          </li>
+        </ul>
+      </div>
+    
+      <!-- Maintenance (Visible to all except Admin-only features) -->
+      <div class="menu-section" *ngIf="userDesignation !== 'admin' || userDesignation === 'admin' || userDesignation === 'supervisor' || userDesignation === 'technician'">
+        <li (click)="toggleSubmenu('maintenance')" class="menu-item" [ngClass]="{ 'active': isMaintenanceOpen }">
+          <mat-icon>build</mat-icon>
+          <span>Maintenance</span>
+          <mat-icon class="submenu-icon">{{ isMaintenanceOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+        <ul *ngIf="isMaintenanceOpen" class="submenu">
+          <!-- Overview only for Admin, Manager -->
+          <li *ngIf="userDesignation === 'admin' || userDesignation === 'manager' || userDesignation === 'supervisor'|| userDesignation === 'technician'" (click)="loadComponent('overview')" class="submenu-item">
+            <mat-icon>insights</mat-icon>
+            <span>Workorder</span>
+          </li>
+          <!-- Workorder Form for Manager, Supervisor, User -->
+          <li *ngIf="userDesignation === 'admin' || userDesignation === 'manager' || userDesignation === 'supervisor' " (click)="loadComponent('workorder')" class="submenu-item" [ngClass]="{ 'active': activeComponent === 'workorder' }">
+            <mat-icon>assignment</mat-icon>
+            <span>Workorder Form</span>
+          </li>
+        </ul>
+      </div>
+    
+      <!-- Report (Visible to all except Admin-only version if needed) -->
+      <div class="menu-section" *ngIf="userDesignation !== ''">
+        <li (click)="loadComponent('report')" class="menu-item">
+          <mat-icon>description</mat-icon>
+          <span>Report</span>
+        </li>
+      </div>
+    
+      <!-- User Registration (Admin only) -->
+      <div class="menu-section" *ngIf="userDesignation === 'admin'">
+        <li (click)="toggleSubmenu('usermain')" class="menu-item" [ngClass]="{ 'active': isUsermainOpen }">
+          <mat-icon>person</mat-icon>
+          <span>User</span>
+          <mat-icon class="submenu-icon">{{ isUsermainOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+        <ul *ngIf="isUsermainOpen" class="submenu">
+          <li (click)="loadComponent('usermain')" class="submenu-item">
+            <mat-icon>group</mat-icon>
+            <span>Registration</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+      <app-dashboard *ngIf="activeComponent === 'dashboard'"></app-dashboard>
+      <app-usermain *ngIf="activeComponent === 'usermain'"></app-usermain>
+      <app-overview *ngIf="activeComponent === 'overview'"></app-overview>
+      <app-calendar *ngIf="activeComponent === 'calendar'"></app-calendar>
+      <app-assetdashboard *ngIf="activeComponent === 'AssetDashboard'"></app-assetdashboard>
+      <app-report *ngIf="activeComponent === 'report'"></app-report>
+      <app-workorder *ngIf="activeComponent === 'workorder'"></app-workorder>
+      <app-equipment *ngIf="activeComponent === 'equipment'"></app-equipment>
+      <app-spareparts *ngIf="activeComponent === 'spareparts'"></app-spareparts>
+      <!-- <app-file-upload *ngIf="activeComponent === 'file-upload'"></app-file-upload> -->
+      <app-supplier *ngIf="activeComponent === 'supplier'"></app-supplier>
+      <app-make1 *ngIf="activeComponent === 'make1'"></app-make1>
+    </div>
+  </div>
+</div>

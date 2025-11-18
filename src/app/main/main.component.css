@@ -1,0 +1,49 @@
+/* Full Page Container */
+.container-fluid {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  
+  /* Always Visible Top Bar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 10px;
+    height: 50px;
+    width: 100%;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  /* Dashboard Title */
+  .dashboard-title {
+    margin-left: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+  }
+  
+  /* Toggle Button (Always Visible) */
+  .toggle-btn {
+    background: #FEF3E0;
+    border: none;
+    color: red;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 5px;
+    border-radius: 5px;
+  }
+  
+  .toggle-btn:hover {
+    background: #444;
+  }
+  
+  /* Main Content Below Top Bar */
+  .main-content {
+    height: calc(100vh - 50px); /* Full height minus top bar */
+    display: flex;
+  }
+  

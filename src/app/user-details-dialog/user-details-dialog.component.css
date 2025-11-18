@@ -1,0 +1,207 @@
+.dialog-container {
+  display: flex;
+  flex-direction: column; /* 👈 Stack items vertically */
+  width: 100%;
+  max-width: 1900px; /* Optional: Set consistent width */
+}
+/* Make both sections take full width in stack */
+.dialog-content,
+.dialoged-content {
+  width: 100%; /* 👈 Full width for vertical layout */
+  border-radius: 8px;
+  background: #f8f9fa;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+.dialog-content1,
+.dialoged-content1 {
+  width: 100%; /* 👈 Full width for vertical layout */
+  border-radius: 8px;
+  background: #f8f9fa;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+/* Alternate background for technician section */
+.dialoged-content {
+  background: #ffffff;
+}
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  padding-top: 20px;
+}
+.details-table th,
+.details-table td {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+}
+.details-table thead {
+  background-color: #2b2f3e;
+  color: white;
+}
+h2 {
+  color: #2b2f3e;
+}
+h2 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #333;
+  text-align: center;
+}
+.Workorderdetails p,
+.details p {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-size: 16px;
+  color: #000000;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+.Workorderdetails p strong,
+.details p strong {
+  min-width: 180px;
+  color: #000000;
+}
+/* Form and History Flex Wrapper */
+.form-history-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  margin-top: 30px;
+  gap: 20px;
+}
+
+/* Form Container */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60%;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+/* History Container */
+.history-container {
+  width: 40%;
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Input Groups Stay the Same */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.input-group label {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 5px;
+  text-align: center;
+}
+input, textarea, select {
+  width: 80%;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+  text-align: center;
+}
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+.history-table th, .history-table td {
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  text-align: left;
+}
+.history-table th {
+  background: #2b2f3e;
+  color: #ffffff;
+}
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+ background-color: rgba(0, 0, 0, 0.5); /* 50% transparent black */
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+.close-btn mat-icon {
+  font-size: 20px;
+}
+.close-btn:hover {
+  background-color: #d32f2f; /* Darker red on hover */
+  transform: scale(1.1); /* Slight zoom */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+input:focus, textarea:focus, select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+button[type="submit"] {
+  background: linear-gradient(45deg, #FF8C00, #FFD700);
+}
+button[type="submit"]:hover {
+  background: linear-gradient(45deg, #FF8C00, #FFD700);
+  transform: scale(1.05);
+}
+button.close {
+  background: linear-gradient(to right, #fb0019, #fd8700);
+}
+button.close:hover {
+  background: linear-gradient(to right, #e1808a, #870f1a);
+}
+/* Responsive Layout Tweaks */
+@media (max-width: 768px) {
+  .form-container {
+    width: 90%;
+    margin-top: 20px;
+  }
+  input, textarea, select {
+    width: 90%;
+  }
+  .button-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

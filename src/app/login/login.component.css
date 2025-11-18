@@ -1,0 +1,214 @@
+/* Global Styles */
+*,
+*:before,
+*:after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  background-color: #080710;
+}
+
+/* Background Circles */
+.background {
+  width: 430px;
+  height: 520px;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+}
+.background .shape {
+  height: 200px;
+  width: 200px;
+  position: absolute;
+  border-radius: 50%;
+}
+.shape:first-child {
+  background: linear-gradient(#1845ad, #23a2f6);
+  left: -80px;
+  top: -80px;
+}
+.shape:last-child {
+  background: linear-gradient(to right, #ff512f, #f09819);
+  right: -30px;
+  bottom: -80px;
+}
+
+/* Glassmorphism Form */
+form {
+  height: 520px;
+  width: 400px;
+  background-color: rgba(255, 255, 255, 0.13);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+  padding: 50px 35px;
+}
+form * {
+  font-family: 'Poppins', sans-serif;
+  color: black;
+  letter-spacing: 0.5px;
+  outline: none;
+  border: none;
+}
+form h3 {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 42px;
+  text-align: center;
+}
+
+/* Input Styles */
+label {
+  display: block;
+  margin-top: 30px;
+  font-size: 16px;
+  font-weight: 500;
+}
+input {
+  display: block;
+  height: 50px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.07);
+  border-radius: 3px;
+  padding: 0 10px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 300;
+
+}
+::placeholder {
+  color: #e5e5e5;
+}
+
+/* Error Styling */
+.error {
+  color: #ff5252;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Button */
+button {
+  margin-top: 50px;
+  width: 100%;
+  background-color: #d7e291;
+  color: #080710;
+  padding: 15px 0;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Social Buttons */
+.social {
+  margin-top: 30px;
+  display: flex;
+}
+.social div {
+  background: red;
+  width: 150px;
+  border-radius: 3px;
+  padding: 5px 10px 10px 5px;
+  background-color: rgba(255, 255, 255, 0.27);
+  color: #eaf0fb;
+  text-align: center;
+  cursor: pointer;
+}
+.social div:hover {
+  background-color: rgba(255, 255, 255, 0.47);
+}
+.social .fb {
+  margin-left: 25px;
+}
+.social i {
+  margin-right: 4px;
+}
+/* Input Styles */
+/* Input Styles */
+input {
+    display: block;
+    height: 50px;
+    width: 100%;
+    background-color: rgb(232, 226, 243) !important; /* Always red background */
+    border-radius: 8px; /* Optional - Rounded corners */
+    padding: 0 15px;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 300;
+    border: 2px solid rgba(255, 255, 255, 0.2); /* Optional - Border */
+    color: #ffffff; /* White text */
+  }
+  
+  /* Placeholder Color */
+  ::placeholder {
+    color: #e5e5e5;
+  }
+  
+  
+  /* Input focus styles */
+  input:focus {
+    border-color: #23a2f6; /* Highlight border on focus */
+    box-shadow: 0 0 8px rgba(35, 162, 246, 0.5); /* Soft glowing effect */
+    background-color: rgba(255, 255, 255, 0.1); /* Slight background change */
+  }
+  
+  /* Placeholder Color */
+  ::placeholder {
+    color: #e5e5e5;
+  }
+  
+  /* Error Input */
+  input.ng-invalid.ng-touched {
+    border-color: #ff5252; /* Red border for invalid fields */
+    box-shadow: 0 0 8px rgba(255, 82, 82, 0.5);
+  }
+  .alert{
+    color: #23a2f6;
+  }
+  /* Success Snackbar */
+.snack-success {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+/* Error Snackbar */
+.snack-error {
+  background-color: #f44336;
+  color: #fff;
+}
+
+/* Info Snackbar */
+.snack-info {
+  background-color: #2196f3;
+  color: #fff;
+}
+
+/* Optional: Snackbar button styles */
+.mat-snack-bar-container {
+  font-size: 16px;
+  border-radius: 8px;
+}
+.snackbar-success {
+  background-color: #4caf50;
+  color: white;
+}
+
+.snackbar-error {
+  background-color: #f44336;
+  color: white;
+}

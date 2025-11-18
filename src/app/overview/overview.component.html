@@ -1,0 +1,73 @@
+<!-- Navbar -->
+<nav class="navbar custom-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand">Computerized Maintenance Management System</a>
+  </div>
+</nav>
+
+<!-- Work Orders Title -->
+<mat-toolbar class="work-orders-header">
+  <span>Work Orders</span>
+</mat-toolbar>
+
+<!-- Status Summary Cards -->
+<div class="status-summary">
+
+  <!-- All Button -->
+  <mat-card 
+    class="status-card" 
+    (click)="filterByStatus(null)"
+    [ngClass]="{ 'active-status': selectedStatus === null }">
+    <div class="status-title">All</div>
+    <div class="status-value">{{ allWorkorders.length }}</div>
+  </mat-card>
+
+  <!-- Dynamic Status Buttons -->
+  <mat-card 
+    class="status-card" 
+    *ngFor="let status of statusCounts | keyvalue"
+    (click)="filterByStatus(status.key)"
+    [ngClass]="{ 'active-status': selectedStatus === status.key }">
+    <div class="status-title">{{ status.key }}</div>
+    <div class="status-value">{{ status.value }}</div>
+  </mat-card>
+
+</div>
+
+<!-- Work Order Table -->
+<div class="table-responsive">
+  <table>
+    <thead>
+      <tr>
+        <th>Work Order ID</th>
+        <th>Work Order Type</th>
+        <th>Equipment ID</th>
+        <th>Department</th>
+        <th>Assigned By</th>
+        <th>Assigned To</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Status Date & Time</th>
+        <th>Due Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of workorderdata"
+          [ngClass]="{
+            'due-today': isDueToday(item.duedate),
+            'overdue': isOverdue(item.duedate, item.status)
+          }">
+        <td><a href="#" (click)="openUserDetailsDialog(item, $event)">{{ item.workorderid }}</a></td>
+        <td>{{ item.workordertype }}</td>
+        <td>{{ item.equipmentid }}</td>
+        <td>{{ item.department }}</td>
+        <td>{{ item.assignedby }}</td>
+        <td>{{ item.assignedto }}</td>
+        <td>{{ item.priority }}</td>
+        <td>{{ item.status }}</td>
+        <td>{{ item.updatedAt | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+        <td>{{ item.duedate }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

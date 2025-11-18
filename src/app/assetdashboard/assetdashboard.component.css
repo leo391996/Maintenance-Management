@@ -1,0 +1,75 @@
+.dashboard-card {
+  margin: 20px;
+  padding: 20px;
+ 
+}
+
+.filters {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.badge-green {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.badge-red {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+.filter-container {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  margin-left: 10px;
+}
+
+mat-card {
+  padding: 20px;
+}
+
+.status-working {
+  color: green;
+  font-weight: bold;
+}
+
+.status-maintenance {
+  color: red;
+  font-weight: bold;
+}
+.filter-container {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.donut-chart-wrapper {
+  max-width: 350px; /* Shrink the chart */
+  margin: 20px auto; /* Center it horizontally with vertical spacing */
+  padding: 10px;
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+@media (max-width: 480px) {
+  .donut-chart-wrapper {
+    max-width: 280px;
+  }
+}

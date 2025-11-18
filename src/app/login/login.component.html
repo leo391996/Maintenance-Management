@@ -1,0 +1,53 @@
+<div class="background">
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+  
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+    <h3>Login Here</h3>
+  
+    <label for="username">Username</label>
+    <input
+      type="text"
+      placeholder="Email or Phone"
+      id="username"
+      formControlName="email"
+    />
+    <!-- <p *ngIf="email?.invalid && email?.touched" class="error">
+      Please enter a valid email.
+    </p> -->
+  
+    <label for="password">Password</label>
+    <input
+      type="password"
+      placeholder="Password"
+      id="password"
+      formControlName="password"
+    />
+    <!-- <p *ngIf="password?.invalid && password?.touched" class="error">
+      Password must be at least 6 characters.
+    </p> -->
+    <div
+    *ngIf="!loginForm.valid && (loginForm.dirty || loginForm.touched)">
+    <p class="alert">𝐸𝑛𝑡𝑒𝑟 𝑡ℎ𝑒 𝑣𝑎𝑙𝑖𝑑 𝐸𝑚𝑎𝑖𝑙 𝑎𝑛𝑑 𝑝𝑎𝑠𝑠𝑤𝑜𝑟𝑑</p>
+     </div> 
+  
+    <button type="submit" [disabled]="loginForm.invalid">Log In</button>
+
+  </form>
+  <div [hidden]="true">
+    <pre>value:{{loginForm.value | json}}</pre>
+    <pre>valid:{{loginForm.valid}}</pre>
+    <pre>Touched:{{loginForm.touched}}</pre>
+</div>
+
+
+  
+    <!-- <div class="social">
+      <div class="go" (click)="loginWithGoogle()">
+        <i class="fab fa-google"></i> Google
+      </div>
+      <div class="fb" (click)="loginWithFacebook()">
+        <i class="fab fa-facebook"></i> Facebook
+      </div>
+    </div> -->
